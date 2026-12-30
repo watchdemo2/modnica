@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MODNICA — жіночий одяг в Одесі</title>
+<meta name="description" content="MODNICA — інтернет-магазин жіночого одягу в Одесі. Сукні, костюми, верхній одяг. Доставка по всій Україні.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f4; --surface:#fff; --ink:#1c1a19; --muted:#7a736e;
+  --line:#e9e2db; --accent:#b9633f; --accent-dark:#9c4f30; --sale:#c0392b;
+  --radius:14px; --shadow:0 10px 30px rgba(28,26,25,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none}
+.container{width:min(1200px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.1}
+.section{padding:72px 0}
+.section-title{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+.section-sub{color:var(--muted);margin-bottom:32px}
+
+/* Header */
+.header{position:sticky;top:0;z-index:50;background:rgba(250,247,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;gap:24px;height:68px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:30px;letter-spacing:.18em;font-weight:600}
+.logo span{color:var(--accent)}
+.nav{display:flex;gap:28px;margin-left:auto;font-size:15px}
+.nav a:hover{color:var(--accent)}
+.header-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;position:relative}
+.icon-btn:hover{background:#f0eae4}
+.cart-count{position:absolute;top:2px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.cart-count[hidden]{display:none}
+.burger{display:none}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 72px}
+.hero h1{font-size:clamp(40px,6vw,72px);margin:14px 0 20px}
+.hero p{color:var(--muted);font-size:17px;max-width:48ch;margin-bottom:28px}
+.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:var(--accent);font-weight:700}
+.hero-img{aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-tag{position:absolute;bottom:16px;left:16px;background:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:999px;font-weight:600;transition:.2s}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:var(--accent)}
+.btn-outline{border:1px solid var(--ink)}
+.btn-outline:hover{background:var(--ink);color:#fff}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:var(--accent-dark)}
+.btn-block{width:100%}
+
+/* Filters */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:500}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search,.select{padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:inherit;font-size:14px}
+.search{margin-left:auto;min-width:220px}
+.select{color:var(--ink)}
+
+/* Products */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.card{background:var(--surface);border-radius:var(--radius);overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card-media{position:relative;aspect-ratio:3/4;overflow:hidden;background:#efe9e3;cursor:pointer}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-media img{transform:scale(1.05)}
+.badge{position:absolute;top:12px;left:12px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.badge.sale{background:var(--sale)}
+.fav{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.fav.on svg{fill:var(--accent);stroke:var(--accent)}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-cat{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.card-title{font-family:'Manrope';font-size:16px;font-weight:600;cursor:pointer}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.price b{font-size:18px}
+.price s{color:var(--muted);font-size:14px}
+.card .btn{padding:11px;font-size:14px}
+
+/* Advantages */
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.perk{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.perk-ico{width:40px;height:40px;border-radius:50%;background:#f3ebe4;color:var(--accent);display:grid;place-items:center;margin-bottom:14px}
+.perk h3{font-size:22px;margin-bottom:6px}
+.perk p{color:var(--muted);font-size:14px}
+
+/* About */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about-img{aspect-ratio:1;border-radius:var(--radius);overflow:hidden}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about p{color:var(--muted);margin:16px 0}
+.about ul{list-style:none;display:grid;gap:10px;margin-bottom:28px}
+.about li{display:flex;gap:10px;align-items:flex-start}
+.about li::before{content:"✓";color:var(--accent);font-weight:700}
+
+/* Reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.stars{color:#e0a13a;letter-spacing:2px;margin-bottom:10px}
+.review p{margin-bottom:14px}
+.review b{font-size:14px}
+.review small{display:block;color:var(--muted)}
+
+/* Instagram */
+.ig-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.ig-tile{aspect-ratio:1;overflow:hidden;border-radius:10px;position:relative}
+.ig-tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ig-tile:hover img{transform:scale(1.08)}
+.ig-tile::after{content:"";position:absolute;inset:0;background:rgba(28,26,25,.25);opacity:0;transition:.2s}
+.ig-tile:hover::after{opacity:1}
+
+/* Contacts */
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:32px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px}
+.contact-list{display:grid;gap:14px;margin-top:20px}
+.contact-list div{display:flex;gap:12px;align-items:center}
+.contact-list svg{color:var(--accent);flex:none}
+.form{display:grid;gap:12px}
+.form input,.form textarea,.form select{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--bg)}
+.form textarea{min-height:90px;resize:vertical}
+
+/* Footer */
+.footer{background:var(--ink);color:#d9d2cc;padding:48px 0 28px;margin-top:40px}
+.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.footer .logo{color:#fff}
+.footer h4{font-family:'Manrope';font-size:14px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;color:#fff}
+.footer ul{list-style:none;display:grid;gap:8px;font-size:14px}
+.footer a:hover{color:#fff}
+.copy{margin-top:36px;padding-top:20px;border-top:1px solid #33302e;font-size:13px;color:#9c948d;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* Drawer / Modal */
+.overlay{position:fixed;inset:0;background:rgba(28,26,25,.5);z-index:90;opacity:0;pointer-events:none;transition:.25s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--surface);z-index:100;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:28px}
+.drawer-body{flex:1;overflow:auto;padding:20px 22px}
+.drawer-foot{padding:20px 22px;border-top:1px solid var(--line);display:grid;gap:12px}
+.close{width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
+.close:hover{background:#f0eae4}
+.cart-item{display:grid;grid-template-columns:70px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cart-item img{width:70px;height:92px;object-fit:cover;border-radius:8px}
+.cart-item h4{font-size:15px;margin-bottom:4px}
+.cart-item small{color:var(--muted)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:8px}
+.qty button{width:30px;height:30px}
+.qty span{min-width:26px;text-align:center;font-size:14px;font-weight:600}
+.remove{color:var(--muted);font-size:13px;margin-top:6px}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:700}
+.empty{text-align:center;padding:48px 0;color:var(--muted)}
+.order-box{display:grid;gap:10px}
+.order-box input,.order-box textarea,.order-box select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--bg);width:100%}
+.note{font-size:13px;color:var(--muted)}
+.success{text-align:center;display:grid;gap:14px;padding:20px 0}
+.success .check{width:56px;height:56px;border-radius:50%;background:#e8f4ec;color:#2e7d4f;display:grid;place-items:center;margin:0 auto;font-size:26px}
+
+.modal{position:fixed;inset:0;z-index:110;display:none;place-items:center;padding:16px}
+.modal.open{display:grid}
+.modal-card{background:var(--surface);border-radius:var(--radius);width:min(860px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;z-index:2}
+.qv-media{aspect-ratio:3/4;background:#efe9e3}
+.qv-media img{width:100%;height:100%;object-fit:cover}
+.qv-body{padding:28px;display:flex;flex-direction:column;gap:14px}
+.qv-body h3{font-size:32px}
+.qv-body .price b{font-size:24px}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.size{width:46px;height:46px;border-radius:10px;border:1px solid var(--line);font-weight:600}
+.size.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.size:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.qv-desc{color:var(--muted);font-size:15px}
+.modal .close{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.9);z-index:3}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;z-index:200;transition:.3s;font-size:14px}
+.toast.show{transform:translate(-50%,0)}
+
+/* Mobile */
+.mobile-nav{position:fixed;inset:0;background:var(--surface);z-index:120;padding:24px;display:none;flex-direction:column;gap:20px;font-size:22px}
+.mobile-nav.open{display:flex}
+.mobile-nav .close{position:absolute;top:16px;right:16px}
+@media (max-width:960px){
+  .nav{display:none}.burger{display:grid}
+  .hero,.about,.contacts{grid-template-columns:1fr}
+  .hero{padding:32px 0 48px}
+  .hero-img{order:-1;aspect-ratio:4/3}
+  .perks{grid-template-columns:1fr 1fr}
+  .reviews{grid-template-columns:1fr}
+  .ig-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-inner{grid-template-columns:1fr}
+  .modal-card{grid-template-columns:1fr}
+  .qv-media{aspect-ratio:4/3}
+}
+@media (max-width:520px){
+  .section{padding:52px 0}
+  .search{margin-left:0;width:100%}
+  .grid{grid-template-columns:1fr 1fr;gap:14px}
+  .card-body{padding:12px}
+  .card .btn{font-size:13px;padding:9px}
+  .perks{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="#" class="logo">MOD<span>NICA</span></a>
+    <nav class="nav">
+      <a href="#catalog">Каталог</a>
+      <a href="#about">Про нас</a>
+      <a href="#delivery">Доставка</a>
+      <a href="#reviews">Відгуки</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="https://www.instagram.com/modnica.od.ua/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      </a>
+      <button class="icon-btn" id="openCart" aria-label="Кошик">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+      </button>
+      <button class="icon-btn burger" id="openMenu" aria-label="Меню">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="close" id="closeMenu" aria-label="Закрити">✕</button>
+  <a href="#catalog">Каталог</a>
+  <a href="#about">Про нас</a>
+  <a href="#delivery">Доставка</a>
+  <a href="#reviews">Відгуки</a>
+  <a href="#contacts">Контакти</a>
+  <a href="https://www.instagram.com/modnica.od.ua/" target="_blank" rel="noopener">Instagram →</a>
+</div>
+
+<main>
+  <section class="hero container">
+    <div>
+      <div class="eyebrow">Одеса · Доставка по Україні</div>
+      <h1>Жіночність у кожній деталі</h1>
+      <p>Сукні, костюми та верхній одяг, які легко поєднуються між собою. Нова колекція вже в Instagram — замовляйте онлайн без черг і примірок.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#catalog" class="btn btn-primary">Дивитись каталог</a>
+        <a href="https://www.instagram.com/modnica.od.ua/" target="_blank" rel="noopener" class="btn btn-outline">Ми в Instagram</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=80" alt="Колекція MODNICA" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23efe9e3%22/></svg>'">
+      <div class="hero-tag">Нова колекція</div>
+    </div>
+  </section>
+
+  <section class="section" id="catalog">
+    <div class="container">
+      <h2 class="section-title">Каталог</h2>
+      <p class="section-sub">Ціни та наявність уточнюйте — асортимент оновлюється щотижня.</p>
+      <div class="toolbar">
+        <div class="chips" id="chips"></div>
+        <input class="search" id="search" type="search" placeholder="Пошук за назвою…">
+        <select class="select" id="sort" aria-label="Сортування">
+          <option value="new">Спочатку нові</option>
+          <option value="cheap">Дешевші</option>
+          <option value="exp">Дорожчі</option>
+        </select>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="delivery">
+    <div class="container">
+      <h2 class="section-title">Як ми працюємо</h2>
+      <p class="section-sub">Від замовлення до дверей — без зайвих кроків.</p>
+      <div class="perks">
+        <div class="perk"><div class="perk-ico">🚚</div><h3>Нова Пошта</h3><p>Відправка в день замовлення. Доставка 1–3 дні по Україні.</p></div>
+        <div class="perk"><div class="perk-ico">💳</div><h3>Зручна оплата</h3><p>Оплата на картку або накладений платіж при отриманні.</p></div>
+        <div class="perk"><div class="perk-ico">🔄</div><h3>Обмін 14 днів</h3><p>Не підійшов розмір? Обміняємо без зайвих питань.</p></div>
+        <div class="perk"><div class="perk-ico">💬</div><h3>Допомога з розміром</h3><p>Напишіть нам — підкажемо, який розмір підійде.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container about">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="Про магазин MODNICA">
+      </div>
+      <div>
+        <div class="eyebrow">Про магазин</div>
+        <h2 class="section-title" style="margin-top:10px">MODNICA — одяг для щоденного життя</h2>
+        <p>Ми — одеський магазин жіночого одягу. Обираємо речі, які добре сидять, не втрачають вигляд після прання і легко комбінуються між собою.</p>
+        <ul>
+          <li>Перевіряємо кожну річ перед відправкою</li>
+          <li>Допомагаємо підібрати розмір за вашими параметрами</li>
+          <li>Новинки щотижня — завжди є що обрати</li>
+        </ul>
+        <a href="https://www.instagram.com/modnica.od.ua/" target="_blank" rel="noopener" class="btn btn-accent">Дивитись новинки в Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews">
+    <div class="container">
+      <h2 class="section-title">Відгуки</h2>
+      <p class="section-sub">Що кажуть наші покупці.</p>
+      <div class="reviews" id="reviews"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Ми в Instagram</h2>
+      <p class="section-sub">@modnica.od.ua — нові надходження, знижки та живі фото.</p>
+      <div class="ig-grid" id="igGrid"></div>
+      <div style="text-align:center;margin-top:28px">
+        <a href="https://www.instagram.com/modnica.od.ua/" target="_blank" rel="noopener" class="btn btn-outline">Підписатися</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contacts">
+    <div class="container contacts">
+      <div>
+        <div class="eyebrow">Контакти</div>
+        <h2 class="section-title" style="margin-top:10px">Зв'яжіться з нами</h2>
+        <p style="color:var(--muted)">Відповідаємо в Instagram та месенджерах протягом дня.</p>
+        <div class="contact-list">
+          <div>📍 м. Одеса</div>
+          <div>📞 <a href="tel:+380000000000">+38 (0XX) XXX-XX-XX</a></div>
+          <div>✉️ <a href="mailto:hello@example.com">hello@example.com</a></div>
+          <div>📷 <a href="https://www.instagram.com/modnica.od.ua/" target="_blank" rel="noopener">@modnica.od.ua</a></div>
+        </div>
+      </div>
+      <form class="form" id="contactForm">
+        <input type="text" name="name" placeholder="Ваше ім'я" required>
+        <input type="tel" name="phone" placeholder="Телефон" required>
+        <textarea name="msg" placeholder="Питання або побажання" required></textarea>
+        <button class="btn btn-primary btn-block" type="submit">Надіслати</button>
+        <p class="note">Або напишіть нам напряму в <a href="https://www.instagram.com/modnica.od.ua/" target="_blank" rel="noopener" style="text-decoration:underline">Instagram</a>.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <a href="#" class="logo">MOD<span>NICA</span></a>
+        <p style="margin-top:12px;max-width:38ch;font-size:14px">Інтернет-магазин жіночого одягу в Одесі. Доставка по всій Україні.</p>
+      </div>
+      <div>
+        <h4>Навігація</h4>
+        <ul>
+          <li><a href="#catalog">Каталог</a></li>
+          <li><a href="#about">Про нас</a></li>
+          <li><a href="#delivery">Доставка</a></li>
+          <li><a href="#contacts">Контакти</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ми на зв'язку</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/modnica.od.ua/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="tel:+380000000000">Телефон</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="year"></span> MODNICA. Усі права захищені.</span>
+      <span>м. Одеса, Україна</span>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- Кошик -->
+<aside class="drawer" id="cart" aria-label="Кошик">
+  <div class="drawer-head">
+    <h3>Кошик</h3>
+    <button class="close" id="closeCart" aria-label="Закрити">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<!-- Швидкий перегляд -->
+<div class="modal" id="qv">
+  <div class="modal-card" id="qvCard"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== ДАНІ ================== */
+/* Замініть на реальні товари: назва, ціна, розміри, фото, категорія */
+const PRODUCTS = [
+  {id:1, name:"Сукня міді з поясом", cat:"Сукні", price:1890, old:2290, badge:"Хіт", sizes:["S","M","L","XL"],
+   img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80",
+   desc:"М'яка тканина, що не мнеться. Довжина міді, пояс підкреслює талію."},
+  {id:2, name:"Костюм із жакетом і брюками", cat:"Костюми", price:3200, old:0, badge:"Новинка", sizes:["S","M","L"],
+   img:"https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80",
+   desc:"Костюм-трійка для офісу та вечора. Жакет на підкладці."},
+  {id:3, name:"Светр оверсайз", cat:"Верх", price:1450, old:1790, badge:"-19%", sizes:["One size"],
+   img:"https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80",
+   desc:"Об'ємний светр із м'якого трикотажу. Добре поєднується з джинсами."},
+  {id:4, name:"Сукня на запах", cat:"Сукні", price:1750, old:0, badge:"", sizes:["S","M","L","XL"],
+   img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80",
+   desc:"Універсальна сукня на запах із легкої віскози."},
+  {id:5, name:"Тренч класичний", cat:"Верхній одяг", price:3900, old:4500, badge:"-13%", sizes:["S","M","L"],
+   img:"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80",
+   desc:"Дворядний тренч із водовідштовхувальної тканини."},
+  {id:6, name:"Блуза шовкова", cat:"Блузи", price:1290, old:0, badge:"", sizes:["S","M","L"],
+   img:"https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=800&q=80",
+   desc:"Легка блуза вільного крою. Ідеально під спідницю або брюки."},
+  {id:7, name:"Спідниця плісе", cat:"Спідниці", price:1590, old:1890, badge:"-16%", sizes:["S","M","L","XL"],
+   img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80",
+   desc:"Плісирована спідниця міді на еластичному поясі."},
+  {id:8, name:"Пальто вовняне", cat:"Верхній одяг", price:4800, old:0, badge:"Новинка", sizes:["S","M","L"],
+   img:"https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=80",
+   desc:"Тепле пальто прямого крою. Підійде на осінь та зиму."}
+];
+
+/* Замініть на реальні відгуки */
+const REVIEWS = [
+  {name:"Олена", city:"Одеса", text:"Замовляла сукню — сіла ідеально. Відправили того ж дня, дуже дякую!"},
+  {name:"Ірина", city:"Київ", text:"Костюм чудової якості, виглядає дорожче за свою ціну. Обмін не знадобився."},
+  {name:"Наталя", city:"Дніпро", text:"Допомогли з розміром в Instagram, все підійшло. Буду замовляти ще."}
+];
+
+const IG_PHOTOS = [
+ "photo-1551488831-00ddcb6c6bd3","photo-1525507119028-ed4c629a60a3","photo-1550639525-c97d455acf70",
+ "photo-1490481651871-ab68de25d43d","photo-1483985988355-763728e1935b","photo-1509631179647-0177331693ae"
+];
+const FALLBACK = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='%23efe9e3'/></svg>";
+
+/* ================== СТАН ================== */
+const CATS = ["Усі", ...new Set(PRODUCTS.map(p => p.cat))];
+let activeCat = "Усі", query = "", sortBy = "new", favs = JSON.parse(localStorage.getItem("modnica_favs")||"[]");
+let cart = JSON.parse(localStorage.getItem("modnica_cart")||"[]");
+let checkout = false;
+const $ = s => document.querySelector(s);
+const money = n => n.toLocaleString("uk-UA") + " ₴";
+const save = () => localStorage.setItem("modnica_cart", JSON.stringify(cart));
+
+/* ================== КАТАЛОГ ================== */
+function renderChips(){
+  $("#chips").innerHTML = CATS.map(c =>
+    `<button class="chip ${c===activeCat?'active':''}" data-cat="${c}">${c}</button>`).join("");
+}
+function renderGrid(){
+  let list = PRODUCTS.filter(p =>
+    (activeCat==="Усі" || p.cat===activeCat) &&
+    p.name.toLowerCase().includes(query.toLowerCase()));
+  if(sortBy==="cheap") list.sort((a,b)=>a.price-b.price);
+  if(sortBy==="exp")  list.sort((a,b)=>b.price-a.price);
+
+  $("#grid").innerHTML = list.length ? list.map(p => `
+    <article class="card">
+      <div class="card-media" data-qv="${p.id}">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='${FALLBACK}'">
+        ${p.badge?`<span class="badge ${p.old?'sale':''}">${p.badge}</span>`:""}
+        <button class="fav ${favs.includes(p.id)?'on':''}" data-fav="${p.id}" aria-label="В обране">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.4-9.3 9-9.3 9Z"/></svg>
+        </button>
+      </div>
+      <div class="card-body">
+        <span class="card-cat">${p.cat}</span>
+        <h3 class="card-title" data-qv="${p.id}">${p.name}</h3>
+        <div class="price"><b>${money(p.price)}</b>${p.old?`<s>${money(p.old)}</s>`:""}</div>
+        <button class="btn btn-primary btn-block" data-qv="${p.id}">Обрати розмір</button>
+      </div>
+    </article>`).join("")
+    : `<p class="empty" style="grid-column:1/-1">Нічого не знайдено. Спробуйте інший запит.</p>`;
+}
+
+/* ================== ШВИДКИЙ ПЕРЕГЛЯД ================== */
+let qvProduct = null, qvSize = null;
+function openQV(id){
+  qvProduct = PRODUCTS.find(p=>p.id===id); if(!qvProduct) return;
+  qvSize = qvProduct.sizes[0];
+  $("#qvCard").innerHTML = `
+    <button class="close" id="qvClose" aria-label="Закрити">✕</button>
+    <div class="qv-media"><img src="${qvProduct.img}" alt="${qvProduct.name}" onerror="this.src='${FALLBACK}'"></div>
+    <div class="qv-body">
+      <span class="card-cat">${qvProduct.cat}</span>
+      <h3>${qvProduct.name}</h3>
+      <div class="price"><b>${money(qvProduct.price)}</b>${qvProduct.old?`<s>${money(qvProduct.old)}</s>`:""}</div>
+      <p class="qv-desc">${qvProduct.desc||""}</p>
+      <div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">Розмір</div>
+        <div class="sizes" id="qvSizes">
+          ${qvProduct.sizes.map(s=>`<button class="size ${s===qvSize?'active':''}" data-size="${s}">${s}</button>`).join("")}
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" id="qvAdd" style="margin-top:auto">Додати в кошик</button>
+      <p class="note">Не впевнені з розміром? Напишіть нам — підкажемо.</p>
+    </div>`;
+  $("#qv").classList.add("open"); $("#overlay").classList.add("open");
+  $("#qvClose").onclick = closeAll;
+  $("#qvSizes").onclick = e => {
+    const b = e.target.closest(".size"); if(!b) return;
+    qvSize = b.dataset.size;
+    document.querySelectorAll("#qvSizes .size").forEach(x=>x.classList.toggle("active", x===b));
+  };
+  $("#qvAdd").onclick = () => { addToCart(qvProduct.id, qvSize); closeAll(); openCart(); };
+}
+
+/* ================== КОШИК ================== */
+function addToCart(id, size){
+  const key = id+"_"+size;
+  const item = cart.find(i=>i.key===key);
+  if(item) item.qty++; else cart.push({key, id, size, qty:1});
+  save(); renderCart(); toast("Додано в кошик");
+}
+function renderCart(){
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  $("#cartCount").textContent = count; $("#cartCount").hidden = count===0;
+
+  if(!cart.length){
+    $("#cartBody").innerHTML = `<div class="empty">Кошик порожній<br><br><button class="btn btn-outline" onclick="closeAll()">Перейти до каталогу</button></div>`;
+    $("#cartFoot").innerHTML = ""; return;
+  }
+  const total = cart.reduce((s,i)=>s+i.qty*PRODUCTS.find(p=>p.id===i.id).price,0);
+
+  if(checkout){
+    $("#cartBody").innerHTML = `
+      <button class="btn btn-outline" id="backToCart" style="padding:8px 16px;font-size:13px;margin-bottom:16px">← Назад</button>
+      <h4 style="margin-bottom:12px">Оформлення замовлення</h4>
+      <form class="order-box" id="orderForm">
+        <input name="name" placeholder="Ім'я та прізвище" required>
+        <input name="phone" type="tel" placeholder="Телефон" required>
+        <input name="city" placeholder="Місто" required>
+        <input name="branch" placeholder="Відділення Нової Пошти" required>
+        <textarea name="comment" placeholder="Коментар (необов'язково)"></textarea>
+        <button class="btn btn-accent btn-block" type="submit">Підтвердити замовлення</button>
+        <p class="note">Після підтвердження ми зв'яжемось з вами для уточнення деталей.</p>
+      </form>`;
+    $("#cartFoot").innerHTML = `<div class="total"><span>До сплати</span><span>${money(total)}</span></div>`;
+    $("#backToCart").onclick = () => { checkout=false; renderCart(); };
+    $("#orderForm").onsubmit = submitOrder;
+    return;
+  }
+
+  $("#cartBody").innerHTML = cart.map(i=>{
+    const p = PRODUCTS.find(x=>x.id===i.id);
+    return `<div class="cart-item">
+      <img src="${p.img}" alt="${p.name}" onerror="this.src='${FALLBACK}'">
+      <div>
+        <h4>${p.name}</h4><small>Розмір: ${i.size}</small>
+        <div class="qty">
+          <button data-q="-1" data-key="${i.key}" aria-label="Менше">−</button>
+          <span>${i.qty}</span>
+          <button data-q="1" data-key="${i.key}" aria-label="Більше">+</button>
+        </div>
+        <div><button class="remove" data-rm="${i.key}">Видалити</button></div>
+      </div>
+      <div><b>${money(p.price*i.qty)}</b></div>
+    </div>`;
+  }).join("");
+
+  $("#cartFoot").innerHTML = `
+    <div class="total"><span>Разом</span><span>${money(total)}</span></div>
+    <button class="btn btn-primary btn-block" id="toCheckout">Оформити замовлення</button>`;
+  $("#toCheckout").onclick = () => { checkout=true; renderCart(); };
+}
+
+function submitOrder(e){
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  const total = cart.reduce((s,i)=>s+i.qty*PRODUCTS.find(p=>p.id===i.id).price,0);
+  const text =
+`Нове замовлення MODNICA
+${cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return `• ${p.name} (${i.size}) ×${i.qty} — ${money(p.price*i.qty)}`;}).join("\n")}
+Разом: ${money(total)}
+
+Ім'я: ${f.name}
+Телефон: ${f.phone}
+Місто: ${f.city}
+Відділення: ${f.branch}${f.comment?`\nКоментар: ${f.comment}`:""}`;
+
+  cart = []; save(); checkout=false;
+  $("#cartBody").innerHTML = `
+    <div class="success">
+      <div class="check">✓</div>
+      <h4>Замовлення прийнято!</h4>
+      <p class="note">Ми зв'яжемось з вами найближчим часом. Натисніть кнопку нижче, щоб надіслати нам деталі замовлення в месенджер.</p>
+      <a class="btn btn-accent btn-block" target="_blank" rel="noopener"
+         href="https://t.me/share/url?url=${encodeURIComponent('https://www.instagram.com/modnica.od.ua/')}&text=${encodeURIComponent(text)}">Надіслати в Telegram</a>
+      <a class="btn btn-outline btn-block" target="_blank" rel="noopener"
+         href="https://wa.me/?text=${encodeURIComponent(text)}">Надіслати в WhatsApp</a>
+      <button class="btn btn-outline btn-block" id="copyOrder">Скопіювати текст</button>
+    </div>`;
+  $("#cartFoot").innerHTML = "";
+  $("#copyOrder").onclick = () => navigator.clipboard.writeText(text).then(()=>toast("Скопійовано"));
+  renderCart(); renderCartCountOnly();
+}
+function renderCartCountOnly(){
+  $("#cartCount").hidden = true;
+}
+
+/* ================== UI ================== */
+function openCart(){ renderCart(); $("#cart").classList.add("open"); $("#overlay").classList.add("open"); }
+function closeAll(){
+  $("#cart").classList.remove("open"); $("#qv").classList.remove("open");
+  $("#overlay").classList.remove("open"); $("#mobileNav").classList.remove("open");
+}
+function toast(msg){
+  const t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),2200);
+}
+
+/* ================== ПОДІЇ ================== */
+$("#chips").onclick = e => {
+  const b=e.target.closest(".chip"); if(!b) return;
+  activeCat=b.dataset.cat; renderChips(); renderGrid();
+};
+$("#search").oninput = e => { query=e.target.value; renderGrid(); };
+$("#sort").onchange = e => { sortBy=e.target.value; renderGrid(); };
+
+$("#grid").onclick = e => {
+  const fav = e.target.closest("[data-fav]");
+  if(fav){
+    const id=+fav.dataset.fav;
+    favs = favs.includes(id) ? favs.filter(x=>x!==id) : [...favs,id];
+    localStorage.setItem("modnica_favs", JSON.stringify(favs));
+    fav.classList.toggle("on"); return;
+  }
+  const qv = e.target.closest("[data-qv]");
+  if(qv) openQV(+qv.dataset.qv);
+};
+
+$("#cartBody").onclick = e => {
+  const q = e.target.closest("[data-q]"), rm = e.target.closest("[data-rm]");
+  if(q){
+    const it = cart.find(i=>i.key===q.dataset.key);
+    it.qty += +q.dataset.q; if(it.qty<1) cart = cart.filter(i=>i.key!==q.dataset.key);
+    save(); renderCart();
+  }
+  if(rm){ cart = cart.filter(i=>i.key!==rm.dataset.rm); save(); renderCart(); }
+};
+
+$("#openCart").onclick = openCart;
+$("#closeCart").onclick = closeAll;
+$("#overlay").onclick = closeAll;
+$("#openMenu").onclick = ()=>$("#mobileNav").classList.add("open");
+$("#closeMenu").onclick = closeAll;
+$("#mobileNav").onclick = e => { if(e.target.tagName==="A") closeAll(); };
+$("#qv").onclick = e => { if(e.target.id==="qv") closeAll(); };
+document.addEventListener("keydown", e => { if(e.key==="Escape") closeAll(); });
+
+$("#contactForm").onsubmit = e => { e.preventDefault(); e.target.reset(); toast("Дякуємо! Ми зв'яжемось з вами."); };
+
+/* ================== INIT ================== */
+$("#year").textContent = new Date().getFullYear();
+$("#reviews").innerHTML = REVIEWS.map(r=>`
+  <div class="review"><div class="stars">★★★★★</div><p>«${r.text}»</p><b>${r.name}</b><small>${r.city}</small></div>`).join("");
+$("#igGrid").innerHTML = IG_PHOTOS.map(id=>`
+  <a class="ig-tile" href="https://www.instagram.com/modnica.od.ua/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://images.unsplash.com/${id}?auto=format&fit=crop&w=500&q=80" alt="Instagram MODNICA" onerror="this.src='${FALLBACK}'">
+  </a>`).join("");
+renderChips(); renderGrid(); renderCart();
+</script>
+</body>
+</html>
